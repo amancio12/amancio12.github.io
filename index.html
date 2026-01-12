@@ -2,42 +2,220 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Mensaje para vos ❤️</title>
+  <title>Mensaje del día 💖</title>
   <style>
     body {
-      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      margin: 0;
       font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
       display: flex;
       justify-content: center;
       align-items: center;
       height: 100vh;
-      margin: 0;
-      text-align: center;
     }
     .card {
       background: white;
       padding: 30px;
-      border-radius: 20px;
+      border-radius: 16px;
+      text-align: center;
       max-width: 420px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
     }
     h1 {
-      color: #ff4b5c;
+      margin-top: 0;
     }
-    p {
+    #mensaje {
       font-size: 18px;
+      margin: 20px 0;
     }
-    .fecha {
-      margin-top: 15px;
-      font-size: 14px;
-      color: #777;
+    button {
+      background: #ff4d6d;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #e63b5b;
     }
   </style>
 </head>
 <body>
 
 <div class="card">
-  <h1>Mensaje del día 💖</h1>
+  <h1>💖 Mensaje del día</h1>
   <p id="mensaje"></p>
-  <div class="fecha" id="fecha"></div>
-<
+  <button onclick="copiarMensaje()">📋 Copiar mensaje</button>
+</div>
+
+<script>
+const mensajes = [
+"Amar también es elegir todos los días.",
+"El amor vive en los detalles pequeños.",
+"Con vos, lo simple se vuelve especial.",
+"Que hoy no falte un abrazo sincero.",
+"El amor verdadero da paz.",
+"A tu lado, todo tiene sentido.",
+"Amar es cuidar incluso en silencio.",
+"El amor se demuestra, no se promete.",
+"Que hoy te sientas querido.",
+"El amor no grita, acompaña.",
+"Elegirte también en los días grises.",
+"Donde hay amor, hay hogar.",
+"El cariño sincero nunca sobra.",
+"Amar es escuchar de verdad.",
+"Que hoy el amor te encuentre tranquilo.",
+"El amor se construye, no se apura.",
+"Estar es una forma de amar.",
+"Que nunca falte la ternura.",
+"Amar es compartir la calma.",
+"El amor crece cuando se cuida.",
+"Que hoy te abracen las palabras.",
+"El amor también es paciencia.",
+"Elegirse incluso sin palabras.",
+"El amor se nota en la presencia.",
+"Que hoy te sientas acompañado.",
+"Amar es respetar.",
+"El amor verdadero no pesa.",
+"Que hoy el cariño te alcance.",
+"Amar es dar sin medir.",
+"El amor se fortalece con honestidad.",
+"Que hoy te sientas en casa.",
+"El amor no compite, comparte.",
+"Amar también es esperar.",
+"El cariño sincero no se agota.",
+"Que hoy el amor te abrace.",
+"Amar es aceptar.",
+"El amor vive en lo cotidiano.",
+"Que hoy te sientas valorado.",
+"El amor se demuestra con hechos.",
+"Amar es elegir de nuevo.",
+"El cariño se cultiva.",
+"Que hoy el amor sea suave.",
+"Amar es comprender.",
+"El amor no lastima.",
+"Que hoy te sientas cuidado.",
+"El amor es compañía.",
+"Amar también es perdonar.",
+"El cariño sincero se nota.",
+"Que hoy el amor te sonría.",
+"Amar es compartir silencios.",
+"El amor se fortalece con respeto.",
+"Que hoy te sientas querido sin dudas.",
+"Amar es estar.",
+"El amor no exige, acompaña.",
+"Que hoy el amor te encuentre.",
+"Amar es construir juntos.",
+"El cariño verdadero no se fuerza.",
+"Que hoy te sientas en paz.",
+"Amar es dar espacio.",
+"El amor crece con confianza.",
+"Que hoy el amor te cuide.",
+"Amar es apoyar.",
+"El amor se demuestra en lo simple.",
+"Que hoy el cariño te rodee.",
+"Amar es elegir con el corazón.",
+"El amor no se impone.",
+"Que hoy te sientas comprendido.",
+"Amar es compartir.",
+"El amor vive en la constancia.",
+"Que hoy el amor te calme.",
+"Amar es respetar tiempos.",
+"El cariño sincero acompaña.",
+"Que hoy te sientas amado.",
+"Amar es confiar.",
+"El amor no se apura.",
+"Que hoy el amor te sostenga.",
+"Amar es escuchar.",
+"El amor se nota en los gestos.",
+"Que hoy el cariño te abrace.",
+"Amar es cuidar.",
+"El amor también es calma.",
+"Que hoy te sientas seguro.",
+"Amar es aceptar diferencias.",
+"El amor se construye día a día.",
+"Que hoy el amor te encuentre bien.",
+"Amar es compartir alegrías.",
+"El cariño verdadero no se va.",
+"Que hoy te sientas acompañado.",
+"Amar es estar presente.",
+"El amor se demuestra sin palabras.",
+"Que hoy el amor te haga bien.",
+"Amar es comprender silencios.",
+"El amor no lastima, cuida.",
+"Que hoy el cariño te alcance.",
+"Amar es elegir con paciencia.",
+"El amor crece en lo simple.",
+"Que hoy te sientas valorado.",
+"Amar es respetar emociones.",
+"El cariño sincero permanece.",
+"Que hoy el amor te abrace fuerte.",
+"Amar es acompañar procesos.",
+"El amor se fortalece con verdad.",
+"Que hoy te sientas querido tal cual sos.",
+"Amar es cuidar sin poseer.",
+"El amor no se mide.",
+"Que hoy el cariño te haga sonreír.",
+"Amar es compartir el camino.",
+"El amor se construye con tiempo.",
+"Que hoy te sientas en calma.",
+"Amar es escuchar de verdad.",
+"El cariño sincero no falla.",
+"Que hoy el amor te acompañe.",
+"Amar es estar cuando hace falta.",
+"El amor no se fuerza.",
+"Que hoy te sientas abrazado.",
+"Amar es respetar el silencio.",
+"El amor vive en los actos.",
+"Que hoy el cariño te cuide.",
+"Amar es sostener.",
+"El amor se demuestra cada día.",
+"Que hoy te sientas importante.",
+"Amar es compartir la vida.",
+"El cariño sincero se siente.",
+"Que hoy el amor te encuentre tranquilo.",
+"Amar es acompañar sin juzgar.",
+"El amor no se grita.",
+"Que hoy te sientas amado de verdad.",
+"Amar es cuidar los detalles.",
+"El amor se nota en la constancia.",
+"Que hoy el cariño te abrace el alma.",
+"Amar es elegir incluso en lo difícil.",
+"El amor no abandona.",
+"Que hoy te sientas acompañado siempre.",
+"Amar es respetar la esencia.",
+"El cariño verdadero permanece.",
+"Que hoy el amor te sostenga suave.",
+"Amar es compartir sin miedo.",
+"El amor se construye con acciones.",
+"Que hoy te sientas querido sin esfuerzo.",
+"Amar es cuidar el corazón del otro.",
+"El amor no hiere.",
+"Que hoy el cariño te haga bien.",
+"Amar es estar incluso en silencio.",
+"El amor se fortalece con empatía.",
+"Que hoy te sientas valorado de verdad.",
+"Amar es elegir todos los días, incluso hoy."
+];
+
+// cálculo del día del año
+const hoy = new Date();
+const inicioAño = new Date(hoy.getFullYear(), 0, 1);
+const diaDelAño = Math.floor((hoy - inicioAño) / (1000 * 60 * 60 * 24));
+
+// mostrar mensaje
+const mensajeHoy = mensajes[diaDelAño % mensajes.length];
+document.getElementById("mensaje").textContent = mensajeHoy;
+
+// copiar
+function copiarMensaje() {
+  navigator.clipboard.writeText(mensajeHoy);
+  alert("Mensaje copiado 💖");
+}
+</script>
+
+</body>
+</html>
+
